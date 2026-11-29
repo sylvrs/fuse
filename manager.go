@@ -18,6 +18,8 @@ import (
 type Config struct {
 	// The token used to authenticate with Discord
 	Token string
+	// Any intents you want the Discord bot to use
+	Intents discordgo.Intent
 }
 
 type ManagerStartFunc func(*Manager) error
@@ -49,7 +51,7 @@ func NewManager(dialector gorm.Dialector, logger log.Logger, config *Config) (*M
 	if err != nil {
 		return nil, err
 	}
-	session.Identify.Intents = discordgo.MakeIntent(discordgo.IntentsAll)
+	session.Identify.Intents = config.Intents
 
 	return &Manager{
 		logger:        logger,
